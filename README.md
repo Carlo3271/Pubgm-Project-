@@ -207,5 +207,9 @@ adb shell "su -c 'rm /data/adb/service.d/98-pubg-stretch-watch.sh /data/adb/serv
 |---|---|
 | ![PUBG stretched gameplay redacted](docs/screenshots/pubg-stretch-gameplay-redacted.png) | ![Home screen stretched redacted](docs/screenshots/home-stretch-redacted.png) |
 
+### Device proof
+
+![Device proof SM-G960F](docs/screenshots/device-proof.png)
+
 ## Disclaimer
 Modifying system behavior via Xposed/LSPosed/root can cause bootloops, instability, or bans in online games. Use at your own risk. Keep backups.
