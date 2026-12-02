@@ -1,4 +1,5 @@
-# StretchDisplay + PUBG Mobile Tuning (Galaxy S9 / starlte)
+# PROJECT FULL SEND
+## Galaxy S9 PUBG Mobile Stretch & Performance Suite (starlte)
 
 A complete setup for running PUBG Mobile (`com.tencent.ig`) on a Samsung Galaxy S9 (SM-G960F, Exynos 9810) with a **stretched 4:3 aspect ratio** (wider character models), no crashes, and maxed-out performance/input responsiveness.
 
