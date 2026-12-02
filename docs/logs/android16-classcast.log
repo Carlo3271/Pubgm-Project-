@@ -1,0 +1,5 @@
+12-01 10:23:05.258  7772  7853 W LSPosedFramework: (system)[com.carlo.stretch,CompatHooker,1e5c-1a230b330d9-1b-8,0,1] Exception in hooker
+12-01 10:23:05.258  7772  7853 W LSPosedFramework: java.lang.ClassCastException: android.graphics.Rect cannot be cast to java.lang.Integer
+12-01 10:23:05.258  7772  7853 W LSPosedFramework: 	at com.carlo.stretch.MainHook$1.beforeHookedMethod(MainHook.java:45)
+12-01 10:23:05.258  7772  7853 W LSPosedFramework: 	at ... (LSPosed hook bridge) ...
+12-01 10:23:05.258  7772  7853 W LSPosedFramework: 	at com.android.server.display.DisplayDevice.setProjectionLocked(DisplayDevice.java:?)

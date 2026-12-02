@@ -1,0 +1,9 @@
+[ 2026-12-02T08:52:05.933     1000:  8251:  8251 I/LSPosedFramework ] (system)[com.carlo.stretch,XposedBridge,203b-1a2358655ad-2-1,0,1] Stretch: class loaded
+[ 2026-12-02T08:52:06.109     1000:  8251:  8251 I/LSPosedFramework ] (system)[com.carlo.stretch,XposedBridge,203b-1a2358655ad-2-2,0,1] Stretch hooks: 1
+[ 2026-12-02T08:52:09.312     1000:  8251:  8251 I/LSPosedFramework ] (system)[com.carlo.stretch,XposedBridge,203b-1a2358655ad-2-3,0,1] Stretch: Rect(0, 0 - 1440, 2960) rot=0
+[ 2026-12-02T08:52:10.173     1000:  8251:  8329 I/LSPosedFramework ] (system)[com.carlo.stretch,XposedBridge,203b-1a2358655ad-1a-6,0,1] Stretch: Rect(0, 0 - 1080, 2220) rot=0
+[ 2026-12-02T08:54:19.803     1000:  8251:  8328 I/LSPosedFramework ] (system)[com.carlo.stretch,XposedBridge,203b-1a2358655ad-19-9,0,1] Stretch: Rect(0, 0 - 2220, 1080) rot=1
+[ 2026-12-02T08:54:19.877    10193: 14669: 14669 I/LSPosedFramework ] (com.tencent.ig)[com.carlo.stretch,XposedBridge,394d-1a2358860e5-2-1,0,1] Stretch: class loaded
+[ 2026-12-02T08:54:20.774     1000:  8251: 14241 I/LSPosedFramework ] (system)[com.carlo.stretch,XposedBridge,203b-1a2358655ad-153-a,0,1] Stretch: Rect(0, 0 - 2220, 1080) rot=1
+[ 2026-12-02T08:54:23.200    10193: 15023: 15023 I/LSPosedFramework ] (com.tencent.ig:plugin)[com.carlo.stretch,XposedBridge,3aaf-1a235886de0-2-1,0,1] Stretch: class loaded
+[ 2026-12-02T09:07:00.742     1000:  8251:  8328 I/LSPosedFramework ] (system)[com.carlo.stretch,XposedBridge,203b-1a2358655ad-19-12,0,1] Stretch: Rect(0, 0 - 1080, 2220) rot=0

@@ -19,6 +19,9 @@ A complete setup for running PUBG Mobile (`com.tencent.ig`) on a Samsung Galaxy 
 | `dist/stretch-fixed.apk` | Prebuilt, signed APK ready to install |
 | `device-scripts/98-pubg-stretch-watch.sh` | Magisk/KSU `service.d` daemon: auto-apply stretch only when PUBG is foreground |
 | `device-scripts/99-pubg-perf.sh` | Magisk/KSU `service.d` script: CPU/GPU/devfreq locks + input latency + no animations |
+| `docs/logs/` | Sanitized LSPosed/logcat snippets from debugging |
+| `docs/screenshots/` | Redacted result screenshots + device proof |
+| `LICENSE` | MIT |
 
 ---
 
@@ -169,7 +172,24 @@ VisorX handles vibrance via SurfaceFlinger color saturation; the perf script int
 
 ---
 
-## 6) Troubleshooting
+## 6) Dev notes (what broke / how it was debugged)
+
+### The crash that looked like “stretch broke”
+- Symptom: PUBG killed on Facebook login (`com.facebook.CustomTabActivity`).
+- Logcat: `NullPointerException` in `WindowDecorActionBar.doHide()` / `AnimationUtils.loadInterpolator(mContext)`.
+- Root cause: Android 10 `WindowDecorActionBar.init()` installs visibility callback before assigning `mContainerView`/`mContext`; with fullscreen forced by `ss.colytitse.setappfull`, callback fires early. Fixed by guarding `doHide`/`doShow` while `mContext == null`, then re-applying visibility after `init()`.
+
+### Android 16 ROM swap regression
+- After moving to LineageOS 17 / Android 16-based build, stretch stopped. LSPosed showed:
+  - `docs/logs/android16-classcast.log`
+- Cause: `setProjectionLocked` signature/layout changed. Old hook read args by fixed indices and cast a `Rect` to `Integer`.
+- Fix: scan args by type (first `Integer` = rotation, last `Rect` = displayRect) and set displayRect to physical. Verified by `docs/logs/lsposed-stretch.log` (`Stretch hooks: 1`, no exceptions, rect becomes `Rect(0, 0 - 2220, 1080) rot=1` in landscape).
+
+### Stretch-only-when-PUBG-open
+- `wm size/density` is global, so a `service.d` watcher toggles it based on `dumpsys window` `mCurrentFocus/mFocusedApp`.
+- Tradeoff: small relayout flicker on switch; negligible steady-state overhead (poll every 2s).
+
+## 7) Troubleshooting
 
 ### Stretch not applying
 - Check LSPosed log: `adb logcat -d | grep -i Stretch` or pull `/data/adb/lspd/log/verbose_*.log`. Look for `Stretch: class loaded`, `Stretch hooks: 1`, and no `ClassCastException`.
@@ -208,6 +228,8 @@ adb shell "su -c 'rm /data/adb/service.d/98-pubg-stretch-watch.sh /data/adb/serv
 | ![PUBG stretched gameplay redacted](docs/screenshots/pubg-stretch-gameplay-redacted.png) | ![Home screen stretched redacted](docs/screenshots/home-stretch-redacted.png) |
 
 ### Device proof
+
+Real About Phone crop (sensitive rows redacted) + on-device `getprop`/`wm` values:
 
 ![Device proof SM-G960F](docs/screenshots/device-proof.png)
 
