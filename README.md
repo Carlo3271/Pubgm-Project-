@@ -199,5 +199,13 @@ adb shell "su -c 'rm /data/adb/service.d/98-pubg-stretch-watch.sh /data/adb/serv
 - Visor X by Rafael System: https://github.com/ByRafaelSystem/magisk-visorx-fixed
 - LSPosed: https://github.com/LSPosed/LSPosed
 
+## Screenshots
+
+> Player names / IDs / chat are redacted.
+
+| PUBG Mobile (stretched 4:3, in-game) | Home screen (stretched applied) |
+|---|---|
+| ![PUBG stretched gameplay redacted](docs/screenshots/pubg-stretch-gameplay-redacted.png) | ![Home screen stretched redacted](docs/screenshots/home-stretch-redacted.png) |
+
 ## Disclaimer
 Modifying system behavior via Xposed/LSPosed/root can cause bootloops, instability, or bans in online games. Use at your own risk. Keep backups.
